@@ -1,7 +1,159 @@
-<!DOCTYPE html>
-<html>
-  <body>
-    <h1>포트폴리오</h1>
-    <p>작성 중...</p>
-  </body>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>박상범 · 포트폴리오</title>
+<meta name="description" content="AI · 데이터 · 서비스를 잇는 개발자 박상범의 포트폴리오">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+body{margin:0;background:#EEF0F4;word-break:keep-all;overflow-wrap:break-word}
+a{color:#111827}a:hover{color:#4338CA}
+img{max-width:100%}
+@media (max-width:900px){
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  .bento>*{grid-column:span 2 !important}
+  .bento>div:nth-child(n+3):nth-child(-n+6){grid-column:span 1 !important}
+}
+@media (max-width:560px){
+  .gifs{grid-template-columns:1fr !important}
+  .bento{grid-template-columns:1fr !important}
+  .bento>*{grid-column:auto !important}
+  .bento>div:nth-child(n+3):nth-child(-n+6){grid-column:auto !important}
+}
+</style>
+</head>
+<body>
+<div style="font-family: 'Noto Sans KR', sans-serif; color: #111827; background: #EEF0F4; line-height: 1.6; padding: 32px 20px 72px">
+  <div class="bento" style="max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+
+    <header style="grid-column: span 3; background: #FFFFFF; border-radius: 24px; padding: 40px; display: flex; flex-direction: column; justify-content: center; gap: 20px">
+      <h1 style="margin: 0; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.2; font-weight: 900; letter-spacing: -.03em">AI · 데이터 · 서비스를 잇는<br>개발자 <span style="color: #4F46E5">박상범</span>입니다.</h1>
+      <p style="margin: 0; max-width: 640px; color: #4B5563; font-size: 17px">모델이 실제로 쓰이려면 무엇이 필요한지 고민하고, 그 사이를 직접 채웁니다.</p>
+    </header>
+
+    <div style="grid-column: span 1; border-radius: 24px; background: #EEF2FF; padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center">
+      <div style="width: 120px; height: 120px; border-radius: 50%; padding: 6px; background: #4F46E5">
+        <img src="profile.jpg" alt="박상범 사진" style="display: block; width: 100%; height: 100%; border-radius: 50%; border: 4px solid #FFFFFF; box-sizing: border-box; object-fit: cover; object-position: center 25%">
+      </div>
+      <p style="margin: 0; font-size: 20px; font-weight: 900">박상범</p>
+      <div style="display: flex; flex-direction: column; gap: 8px; width: 100%">
+        <a href="mailto:dlsrns_@naver.com" style="display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 12px; background: #4F46E5; color: #FFFFFF; border-radius: 12px; text-decoration: none; font-size: 13px; font-weight: 700">dlsrns_@naver.com</a>
+        <div style="display: flex; gap: 8px">
+          <a href="https://github.com/CDCD159" target="_blank" rel="noopener" style="flex: 1 1 0; display: flex; align-items: center; justify-content: center; min-height: 44px; background: #FFFFFF; border-radius: 12px; text-decoration: none; font-size: 13px; font-weight: 700">GitHub</a>
+          <a href="https://solved.ac/ko/u/tkd159" target="_blank" rel="noopener" style="flex: 1 1 0; display: flex; align-items: center; justify-content: center; min-height: 44px; background: #FFFFFF; border-radius: 12px; text-decoration: none; font-size: 13px; font-weight: 700">solved.ac</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="background: #FFFFFF; border-radius: 24px; padding: 28px">
+      <p style="margin: 0; font-size: clamp(19px, 1.9vw, 24px); font-weight: 900; line-height: 1.3; color: #4F46E5">AI 검색 서비스</p>
+      <p style="margin: 6px 0 0; color: #4B5563; font-size: 14px">모델 실험부터 화면·배포까지 완성</p>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 24px; padding: 28px">
+      <p style="margin: 0; font-size: clamp(19px, 1.9vw, 24px); font-weight: 900; line-height: 1.3; color: #4F46E5">실시간 파이프라인</p>
+      <p style="margin: 6px 0 0; color: #4B5563; font-size: 14px">Kafka·Flink·Spark로 설계 중</p>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 24px; padding: 28px">
+      <p style="margin: 0; font-size: clamp(19px, 1.9vw, 24px); font-weight: 900; line-height: 1.3; color: #4F46E5">528일 연속</p>
+      <p style="margin: 6px 0 0; color: #4B5563; font-size: 14px">매일 골드 이상 풀이 · 2024.11–2026.04</p>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 24px; padding: 28px">
+      <p style="margin: 0; font-size: clamp(19px, 1.9vw, 24px); font-weight: 900; line-height: 1.3; color: #4F46E5">Level B</p>
+      <p style="margin: 4px 0 0; color: #4B5563; font-size: 14px">삼성 SW 역량테스트</p>
+    </div>
+
+    <article style="grid-column: span 4; background: #FFFFFF; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <p style="margin: 0; font-size: 13px; color: #6B7280; font-weight: 700">대표 프로젝트 · 네이버 부스트캠프 최종 · 5인</p>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px">
+        <h2 style="margin: 0; font-size: 30px; font-weight: 900; letter-spacing: -.02em">뭔느알? 멀티모달 카페 분위기 검색</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <a href="https://youtu.be/wgwHC4Tu9jU" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: #111827; color: #FFFFFF; border-radius: 12px; text-decoration: none; font-size: 14px; font-weight: 700">발표 영상</a>
+          <a href="https://github.com/boostcampaitech8/pro-cv-finalproject-cv-03" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: #F3F4F6; border-radius: 12px; text-decoration: none; font-size: 14px; font-weight: 700">GitHub</a>
+        </div>
+        </div>
+        <p style="margin: 0; color: #4B5563">사진 한 장과 텍스트 한 줄로 원하는 분위기의 카페를 찾는 AI 검색 서비스. 프론트엔드, 검색용 임베딩, 대표 이미지 추출, 길찾기 기능을 맡았습니다.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px" class="gifs">
+        <figure style="margin: 0"><img src="demo1.gif" alt="뭔느알 검색 화면 시연" loading="lazy" style="display: block; width: 100%; aspect-ratio: 960 / 1036; object-fit: cover; object-position: top; border-radius: 14px; border: 1px solid #E5E7EB; background: #E5E7EB"><figcaption style="margin-top: 6px; font-size: 13px; color: #6B7280; text-align: center">검색 화면</figcaption></figure>
+        <figure style="margin: 0"><img src="demo2.gif" alt="뭔느알 검색 결과 시연" loading="lazy" style="display: block; width: 100%; aspect-ratio: 960 / 1036; object-fit: cover; object-position: top; border-radius: 14px; border: 1px solid #E5E7EB; background: #E5E7EB"><figcaption style="margin-top: 6px; font-size: 13px; color: #6B7280; text-align: center">검색 결과</figcaption></figure>
+        <figure style="margin: 0"><img src="demo3.gif" alt="뭔느알 결과와 대화형 추천 시연" loading="lazy" style="display: block; width: 100%; aspect-ratio: 960 / 1036; object-fit: cover; object-position: top; border-radius: 14px; border: 1px solid #E5E7EB; background: #E5E7EB"><figcaption style="margin-top: 6px; font-size: 13px; color: #6B7280; text-align: center">대화형 추천</figcaption></figure>
+      </div>
+    </article>
+
+    <article style="grid-column: span 2; background: #111827; color: #F9FAFB; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+      <p style="margin: 0; display: inline-flex; align-self: flex-start; padding: 4px 12px; background: #FEF3C7; color: #92400E; border-radius: 999px; font-size: 12px; font-weight: 700">진행 중 · SSAFY 관통 프로젝트</p>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px">
+      <h2 style="margin: 0; font-size: 26px; font-weight: 900">파티픽 실시간 게임 추천</h2>
+      <a href="partypick.html" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: #FFFFFF; color: #111827; border-radius: 12px; text-decoration: none; font-size: 14px; font-weight: 700">서비스 흐름 보기 →</a>
+      </div>
+      <p style="margin: 0; color: #D1D5DB; font-size: 15px">스팀 프로필로 혼자 또는 친구 2~8명이 할 게임을 추천하고, 지금의 방송·동접 흐름까지 보여 주는 서비스.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto">
+        <span style="padding: 4px 10px; background: #1F2937; border-radius: 8px; font-size: 13px">Kafka</span>
+        <span style="padding: 4px 10px; background: #1F2937; border-radius: 8px; font-size: 13px">Flink</span>
+        <span style="padding: 4px 10px; background: #1F2937; border-radius: 8px; font-size: 13px">Spark</span>
+        <span style="padding: 4px 10px; background: #1F2937; border-radius: 8px; font-size: 13px">HDFS</span>
+        <span style="padding: 4px 10px; background: #1F2937; border-radius: 8px; font-size: 13px">Elasticsearch</span>
+        <span style="padding: 4px 10px; background: #1F2937; border-radius: 8px; font-size: 13px">Airflow</span>
+      </div>
+    </article>
+
+    <article style="grid-column: span 1; background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 8px">
+      <p style="margin: 0; font-size: 13px; color: #6B7280; font-weight: 700">Object Detection</p>
+      <h3 style="margin: 0; font-size: 19px; font-weight: 900">재활용 쓰레기 탐지</h3>
+      <p style="margin: 0; color: #4B5563; font-size: 14px">RTMDet·DINO 실험, NMS·WBF·TTA 앙상블</p>
+      <p style="margin: 8px 0 0; font-size: 22px; font-weight: 900; color: #4F46E5">mAP 0.6808</p>
+      <a href="https://github.com/boostcampaitech8/pro-cv-objectdetection-cv-03" target="_blank" rel="noopener" style="display: inline-flex; align-self: flex-start; align-items: center; min-height: 44px; font-size: 14px; font-weight: 700">GitHub →</a>
+    </article>
+
+    <article style="grid-column: span 1; background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 8px">
+      <p style="margin: 0; font-size: 13px; color: #6B7280; font-weight: 700">Segmentation</p>
+      <h3 style="margin: 0; font-size: 19px; font-weight: 900">손 X-Ray 뼈 분할</h3>
+      <p style="margin: 0; color: #4B5563; font-size: 14px">Loss 조합·Augmentation, 5-Fold 앙상블</p>
+      <p style="margin: 8px 0 0; font-size: 22px; font-weight: 900; color: #4F46E5">Dice 0.9760</p>
+      <a href="https://github.com/boostcampaitech8/pro-cv-semanticsegmentation-cv-03" target="_blank" rel="noopener" style="display: inline-flex; align-self: flex-start; align-items: center; min-height: 44px; font-size: 14px; font-weight: 700">GitHub →</a>
+    </article>
+
+    <article style="grid-column: span 2; background: #FFFFFF; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 22px; font-weight: 900">알고리즘</h2>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+        <span style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 10px; background: #E0F7FF; border: 1px solid #7DD8FF; border-radius: 999px">
+          <svg width="19" height="24" viewBox="0 0 400 512" role="img" aria-label="Diamond V 티어"><polygon fill="#00b4fc" points="0 0 0 419.74 199.77 512 400 419.74 400 0 0 0"/><path fill="#ffffff" d="M293.24,239.07q0,23.42-8.28,40.5a80.79,80.79,0,0,1-22.14,28.26,95.4,95.4,0,0,1-31.5,16.74,122,122,0,0,1-69.3,1.08,105,105,0,0,1-28.44-12.78,86.12,86.12,0,0,1-22-20.34,81.21,81.21,0,0,1-13.5-27.18l55.08-16.920a42.82,42.82,0,0,0,14.94,22q11,8.64,26.1,8.64a40.76,40.76,0,0,0,26.82-9.36Q232.4,260.33,232.4,242q0-11.14-4.68-18.72a36.31,36.31,0,0,0-12.060-12.060,50.2,50.2,0,0,0-16.74-6.3,98.92,98.92,0,0,0-18.72-1.8,183.54,183.54,0,0,0-31.14,3.06,181.34,181.34,0,0,0-31.14,8.1L124,68.43H280.28v51.84H177.68l-2.16,40.32a78.33,78.33,0,0,1,12.78-2q7-.54,12.78-.54a125.49,125.49,0,0,1,36,5,82.55,82.55,0,0,1,29.34,15.3A73.33,73.33,0,0,1,286,203.79Q293.24,218.91,293.24,239.07Z"/><polygon fill="#ffffff" points="0 339.02 0 378.94 199.77 471.2 400 378.94 400 339.02 199.77 431.28 0 339.02"/></svg>
+          <span style="font-size: 15px; font-weight: 900; color: #0077A8">Diamond V</span>
+        </span>
+        <span style="font-size: 15px; font-weight: 700; color: #374151">solved.ac · 769문제</span>
+        </div>
+      <a href="algorithm-manual.pdf" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: #EEF2FF; color: #3730A3; border-radius: 12px; text-decoration: none; font-size: 14px; font-weight: 700">알고리즘 매뉴얼 PDF</a>
+      </div>
+      <p style="margin: 0; color: #4B5563; font-size: 15px">CLASS 문제집에서 시작해 매일 골드 이상을 풀며, 유형별 접근법을 정리한 매뉴얼을 직접 만들었습니다.</p>
+      <div style="display: flex; height: 12px; border-radius: 6px; overflow: hidden">
+        <span style="width: 7.3%; background: #AD5600"></span><span style="width: 12%; background: #9AA5B1"></span><span style="width: 64.9%; background: #EC9A00"></span><span style="width: 14.3%; background: #27E2A4"></span><span style="width: 1.5%; background: #00B4FC"></span>
+      </div>
+      <p style="margin: 0; font-size: 13px; color: #6B7280">Bronze 56 · Silver 92 · Gold 499 · Platinum 110 · Diamond 12</p>
+    </article>
+
+    <article style="grid-column: span 2; background: #FFFFFF; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0 0 4px; font-size: 22px; font-weight: 900">교육</h2>
+      <p style="margin: 0; font-size: 15px"><b>SSAFY 16기 데이터 트랙</b> <span style="color: #6B7280">2026.07–2027.07</span></p>
+      <p style="margin: 0; font-size: 15px"><b>네이버 부스트캠프 AI Tech 8기 CV</b> <span style="color: #6B7280">2025.09–2026.02</span></p>
+      <p style="margin: 0; font-size: 15px"><b>우아한테크코스 8기 프리코스</b> <span style="color: #6B7280">2025.10–11</span></p>
+      <p style="margin: 0; font-size: 15px"><b>GIST 전기전자컴퓨터공학부</b> <span style="color: #6B7280">2014–2023</span></p>
+      <p style="margin: 0; font-size: 15px"><b>대전과학고등학교</b> <span style="color: #6B7280">2012–2014</span></p>
+    </article>
+
+    <article style="grid-column: span 4; background: #FFFFFF; border-radius: 24px; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center">
+      <h2 style="margin: 0; font-size: 18px; font-weight: 900">기술</h2>
+      <p style="margin: 0; color: #4B5563; font-size: 15px"><b style="color: #111827">AI</b> PyTorch · VLM · Embedding</p>
+      <p style="margin: 0; color: #4B5563; font-size: 15px"><b style="color: #111827">Service</b> React · FastAPI · Django</p>
+      <p style="margin: 0; color: #4B5563; font-size: 15px"><b style="color: #111827">Data</b> Kafka · Flink · Spark · Elasticsearch · Airflow</p>
+      <p style="margin: 0; color: #4B5563; font-size: 15px"><b style="color: #111827">Lang</b> C++ · Python · Java</p>
+    </article>
+
+  </div>
+</div>
+
+</body>
 </html>

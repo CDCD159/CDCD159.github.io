@@ -1,0 +1,308 @@
+<!doctype html><html data-theme="light"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>파티픽 서비스 흐름 · 박상범</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: 왼쪽 레인 이름 + 5칸 그리드. 위 레인(미리 학습)의 모델이 아래 레인(추천) ③으로 내려감. 색은 파티픽 데모와 같음 */
+:root{
+  --bg:#EEF1EC; --panel:#FFFFFF; --ink:#18221F; --muted:#5E6B66; --line:#D5DCD7;
+  --accent:#0F7A6C; --accent-ink:#FFFFFF; --accent-soft:#D6EEE9;
+  --amber:#A86A10; --amber-soft:#F7E9D2; --llm:#5B3FA8; --llm-soft:#E8E2F6;
+  --display:"Black Han Sans","IBM Plex Sans KR",system-ui,sans-serif;
+  --body:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --gap:34px; --rowgap:64px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111816; --panel:#1A2320; --ink:#E6ECE9; --muted:#9AA8A2; --line:#2C3834;
+  --accent:#3FC1AC; --accent-ink:#0B1513; --accent-soft:#183A34;
+  --amber:#E9A64A; --amber-soft:#3A2D18; --llm:#BBA6F0; --llm-soft:#2B2442; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111816; --panel:#1A2320; --ink:#E6ECE9; --muted:#9AA8A2; --line:#2C3834;
+  --accent:#3FC1AC; --accent-ink:#0B1513; --accent-soft:#183A34;
+  --amber:#E9A64A; --amber-soft:#3A2D18; --llm:#BBA6F0; --llm-soft:#2B2442; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(30px,4.4vw,44px);margin:0;line-height:1.05}
+h1 span{color:var(--accent)}
+.sub{margin:6px 0 0;color:var(--muted);font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+
+.tag{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.tag.ml{background:var(--accent);color:var(--accent-ink)}
+.tag.rule{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.tag.live{background:var(--amber-soft);color:var(--amber)}
+
+.tag.llm{background:var(--accent-soft);color:var(--ink);border:1px solid var(--accent)}
+.tag.tech{background:transparent;color:var(--ink);border:1px solid var(--muted)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:12px}
+.note .num{font-family:var(--mono);font-weight:700}
+code{font-family:var(--mono);font-size:11.5px;background:var(--bg);border-radius:4px;padding:1px 4px}
+.topics{display:flex;flex-wrap:wrap;gap:3px}
+.schedule{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.schedule h2{margin:0;font-size:16px}
+.tw{overflow-x:auto}
+.schedule table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+.schedule th{text-align:left;color:var(--muted);font-weight:700;font-size:12px;padding:4px 10px 4px 0;border-bottom:1px solid var(--line)}
+.schedule td{padding:6px 10px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.schedule tr:last-child td{border-bottom:0}
+.schedule td:first-child{font-weight:700;white-space:nowrap}
+.board{display:grid;grid-template-columns:110px repeat(5,minmax(0,1fr));column-gap:var(--gap);row-gap:var(--rowgap);align-items:stretch}
+.lane{display:flex;flex-direction:column;justify-content:center;gap:2px;border-right:2px solid var(--line);padding-right:14px}
+.lane b{font-size:16px}
+.lane small{color:var(--muted);font-size:12px;line-height:1.35}
+
+.node{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.node h3{margin:0;font-size:15px;line-height:1.3;text-wrap:balance}
+.node p{margin:0;font-size:13px;color:var(--muted)}
+.node .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:4px}
+.node .num{font-family:var(--mono);font-weight:700;color:var(--ink)}
+.node.ml{border:2px solid var(--accent);background:var(--accent-soft)}
+.node.ml p{color:var(--ink)}
+.node.out{background:var(--ink);border-color:var(--ink)}
+.node.out h3,.node.out p{color:var(--bg)}
+
+/* 같은 줄 다음 단계로 가는 화살표 */
+.node.next::after{content:"";position:absolute;top:50%;right:calc(var(--gap) / -2 - 7px);width:14px;height:14px;
+  border-top:2.5px solid var(--muted);border-right:2.5px solid var(--muted);transform:translateY(-50%) rotate(45deg)}
+/* 모델 → ③ 내려가는 연결선 */
+.node.drop::before{content:"";position:absolute;left:50%;top:100%;width:2.5px;height:calc(var(--rowgap) - 10px);background:var(--accent);transform:translateX(-50%)}
+.node.drop::after{content:"";position:absolute;left:50%;top:calc(100% + var(--rowgap) - 16px);width:12px;height:12px;
+  border-right:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:translateX(-50%) rotate(45deg)}
+.dropnote,.upnote{display:none}
+/* 실시간 저장소 → 추천 단계로 올라가는 연결선 */
+.up{position:absolute;left:50%;bottom:100%;width:2.5px;height:calc(var(--rowgap) - 10px);background:var(--amber);transform:translateX(-50%)}
+.up::after{content:"";position:absolute;left:50%;top:-4px;width:12px;height:12px;
+  border-left:2.5px solid var(--amber);border-top:2.5px solid var(--amber);transform:translateX(-50%) rotate(45deg)}
+.node.daily{border-style:dashed;border-color:var(--amber)}
+
+.perf{grid-column:span 2;align-self:center;display:flex;flex-direction:column;gap:4px;padding-left:18px;border-left:3px solid var(--accent)}
+.perf b{font-size:20px;line-height:1.25;text-wrap:balance}
+.perf small{color:var(--muted);font-size:12.5px}
+.perf .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+.note{margin:0;display:flex;flex-direction:column;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:13.5px}
+.note b{white-space:nowrap}
+
+@media (max-width:860px){
+  :root{--gap:0px;--rowgap:0px}
+  .board{grid-template-columns:minmax(0,1fr);row-gap:26px}
+  .lane{border-right:0;border-bottom:2px solid var(--line);padding:16px 0 8px;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+  .lane:first-child{padding-top:0}
+  .node.next::after{top:auto;bottom:-20px;right:auto;left:50%;transform:translateX(-50%) rotate(135deg)}
+  .node.drop::before,.node.drop::after,.up{display:none}
+  .dropnote{display:block;font-size:12.5px;font-weight:700;color:var(--accent)}
+  .upnote{display:block;font-size:12.5px;font-weight:700;color:var(--amber)}
+  .perf{grid-column:auto;padding-block:4px}
+}
+
+/* 시스템 구성도: 위 흐름 카드와 같은 규칙 (실시간 = 주황 점선, AI 모델 = 청록, 결과 화면 = 진한 칸) */
+.arch{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.arch-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.arch-head h2{margin:0;font-size:16px}
+.arch-head span{color:var(--muted);font-size:12.5px}
+.arch svg{display:block;width:100%;min-width:760px;height:auto}
+.arch .an{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+.arch .acap{fill:none;stroke:var(--line);stroke-width:1.5}
+.arch .an.rt,.arch .acap.rt{stroke:var(--amber);stroke-dasharray:5 3}
+.arch .an.ops{fill:var(--bg)}
+.arch .an.ml{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.5}
+.arch .an.out{fill:var(--ink);stroke:var(--ink)}
+.arch .at{fill:var(--ink);font-size:14px;font-weight:700}
+.arch .as{fill:var(--muted);font-size:11px}
+.arch .at.out,.arch .as.out{fill:var(--bg)}
+.arch .ae{stroke:var(--muted);stroke-width:1.5}
+.arch .ae.dash{stroke-dasharray:5 4}
+.arch .ahp{fill:var(--muted)}
+.arch .al{fill:var(--ink);font-size:11.5px;font-weight:600;paint-order:stroke;stroke:var(--panel);stroke-width:5px;stroke-linejoin:round}
+.arch .lane{fill:var(--muted);font-size:11px;font-weight:700;letter-spacing:.06em}
+.arch-lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted)}
+.arch-lg span{display:inline-flex;align-items:center;gap:6px}
+.arch-lg i{width:16px;height:11px;border-radius:3px;border:1.5px solid var(--line);background:var(--panel);display:inline-block}
+.arch-lg i.rt{border:1.5px dashed var(--amber)}
+.arch-lg i.ml{border:2px solid var(--accent);background:var(--accent-soft)}
+.arch-lg i.out{border-color:var(--ink);background:var(--ink)}
+.arch-lg i.ops{background:var(--bg)}
+.arch-lg i.cyl{border-radius:50%/30%}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>파티<span>픽</span> 서비스 흐름</h1>
+      <p class="sub">스팀 프로필을 넣으면 혼자 또는 친구 2~8명이 할 게임을 AI가 고르고, 이유와 지금 분위기까지 보여 주는 웹 서비스</p>
+    </div>
+    <div class="legend" aria-label="범례">
+      <span class="tag ml">ML 모델</span>
+      <span class="tag llm">LLM</span>
+      <span class="tag rule">규칙</span>
+      <span class="tag live">실시간 데이터</span>
+      <span class="tag tech">기술 스택</span>
+    </div>
+  </header>
+
+  <main class="board">
+    <div class="lane"><b>2주마다</b><small>배치 재학습<br>Airflow가 실행·검증·배포 관리</small></div>
+
+    <div class="node next">
+      <h3>스팀 리뷰 <span class="num">2,177만</span> 건</h3>
+      <p>유저 186만 명 · 2010~2022<br>Kaggle 공개 데이터 + 실시간으로 모은 리뷰</p>
+      <div class="tags"><span class="tag tech">Hadoop HDFS</span></div>
+    </div>
+    <div class="node next">
+      <h3>학습 데이터 만들기</h3>
+      <p>좋아함 = 추천 + 2시간 이상 플레이<br>피처 31개 (취향 일치·인기·평판)<br>180일 통계는 일 단위 집계를 합산</p>
+      <div class="tags"><span class="tag tech">Spark</span></div>
+    </div>
+    <div class="node ml drop">
+      <h3>AI 모델 2개</h3>
+      <p><b>취향 예측</b>: "6개월 안에 이 게임을 하고 좋아할 확률"<br><b>협업 필터링</b>: 비슷한 게임·유저를 찾는 임베딩</p>
+      <span class="dropnote">↓ ③ 멤버별 취향 점수에 사용</span>
+      <div class="tags"><span class="tag ml">HGB 시드 5개</span><span class="tag ml">SVD 32차원</span><span class="tag tech">Airflow</span></div>
+    </div>
+    <div class="perf">
+      <b>인기순 추천보다 <span class="num">1.4</span>배 정확</b>
+      <small>test NDCG@10 <span class="num">0.077</span> vs <span class="num">0.055</span> · 5명 중 1명은 실제로 할 게임이 상위 10개 안에<br>협업 필터링 피처 추가 시 valid NDCG@10 <span class="num">+0.0074</span></small>
+    </div>
+
+    <div class="lane"><b>검색할 때마다</b><small>1명이면 개인 추천<br>2~8명이면 파티 추천</small></div>
+
+    <div class="node next">
+      <h3>① 플레이어 등록</h3>
+      <p>스팀 프로필 → 보유 게임·플레이 시간<br>2시간 이상 플레이를 "좋아함"으로 근사해 모델 입력으로 변환</p>
+      <div class="tags"><span class="tag live">Steam Web API</span><span class="tag tech">Vue</span><span class="tag tech">Django</span></div>
+    </div>
+    <div class="node next">
+      <h3>② 조건 필터</h3>
+      <p>인원·플랫폼·언어·예산으로 멀티 게임 <span class="num">7,676</span>개에서 추림<br>자연어 검색은 LLM이 필터로 변환</p>
+      <div class="tags"><span class="tag rule">규칙</span><span class="tag llm">LLM</span><span class="tag tech">Elastic</span></div>
+    </div>
+    <div class="node next ml">
+      <h3>③ 멤버별 취향 점수</h3>
+      <p>같은 모델을 멤버 수만큼 실행, 1명당 약 <span class="num">0.2</span>초<br>게임 통계는 Elastic의 최신 값으로 덮어써 재학습 없이 지금을 반영</p>
+      <div class="tags"><span class="tag ml">ML 모델</span><span class="tag live">최신 통계</span></div>
+    </div>
+    <div class="node next">
+      <h3>④ 합산 + 트렌드 보정</h3>
+      <p>유저 안 순위를 <b>평균 − λ × 부족분</b>으로 합침 (혼자면 생략)<br>트렌드 보정은 효과 검증 후 적용</p>
+      <div class="tags"><span class="tag rule">규칙</span><span class="tag live">트렌드</span></div>
+    </div>
+    <div class="node out">
+      <h3>⑤ 추천 결과</h3>
+      <p>매치 점수 · 멤버별 적합도 · 추가 비용<br>근거는 모델 입력 기여 분해, 문장은 그 사실로 LLM이 작성</p>
+      <div class="tags"><span class="tag ml">기여 분해</span><span class="tag llm">LLM</span></div>
+    </div>
+
+    <div class="lane"><b>실시간</b><small>들어오는 즉시 처리<br>(스트리밍)</small></div>
+
+    <div class="node next daily">
+      <h3>수집</h3>
+      <p><b>Twitch 채팅</b>: 대량 유입, 메시지 수만 사용<br><b>Twitch·치지직</b>: 시청자 수, 한국 방송<br><b>스팀</b>: 리뷰·동접·가격·신작<br><b>Django</b>: 클릭·선택·제외</p>
+      <div class="tags"><span class="tag live">폴링 + 채팅 스트림</span></div>
+    </div>
+    <div class="node next daily">
+      <h3>이벤트 버스</h3>
+      <p class="topics"><code>chat-counts</code> <code>stream-viewers</code> <code>player-counts</code> <code>reviews</code> <code>prices</code> <code>new-apps</code> <code>user-events</code></p>
+      <p>리뷰 리플레이로 부하 시험</p>
+      <div class="tags"><span class="tag tech">Kafka</span></div>
+    </div>
+    <div class="node next daily">
+      <h3>스트림 처리</h3>
+      <p>채널 → 현재 게임 조인 · 중복 제거<br>1분 단위 집계 → <code>game-stats</code><br>방송 급상승·할인 시작·신작 감지</p>
+      <div class="tags"><span class="tag tech">Flink</span></div>
+    </div>
+    <div class="node next daily">
+      <span class="up" aria-hidden="true"></span>
+      <h3>빠른 조회 저장소</h3>
+      <p>게임 검색·필터, 최신 게임 통계<br>동접·시청자 시계열, 지금 방송 목록<br>화면은 1분마다 다시 읽음</p>
+      <span class="upnote">↑ ② 필터, ③ 게임 통계, ④ 트렌드 보정에 사용</span>
+      <div class="tags"><span class="tag tech">Elastic</span></div>
+    </div>
+    <div class="node daily">
+      <h3>보관 · 모니터링</h3>
+      <p>원본은 일 단위 파일로 쌓아 2주 재학습에 사용<br>유입량·처리 지연·추천 클릭률 확인</p>
+      <div class="tags"><span class="tag tech">HDFS</span><span class="tag tech">Kibana</span></div>
+    </div>
+  </main>
+
+  <section class="arch" aria-label="시스템 구성도">
+    <div class="arch-head"><h2>시스템 구성도</h2><span>데이터가 수집되어 화면에 보이기까지 · 기술 9개가 맡는 자리</span></div>
+    <div class="tw">
+  <svg viewBox="0 0 1000 410" role="img" aria-label="파티픽 시스템 구성도: 수집기에서 Kafka, Flink, Elasticsearch를 거쳐 Django와 Vue로 가고, Kafka 원본은 HDFS와 Spark를 거쳐 2주마다 AI 모델을 다시 학습한다">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahp"/></marker></defs>
+    <text x="988" y="20" class="lane" text-anchor="end">실시간</text><text x="988" y="170" class="lane" text-anchor="end">저장 · 운영</text><text x="988" y="320" class="lane" text-anchor="end">2주마다 재학습 → 검색할 때 추천</text>
+    <line x1="159" y1="60" x2="173" y2="60" class="ae" marker-end="url(#ah)"/>
+    <line x1="323" y1="60" x2="337" y2="60" class="ae" marker-end="url(#ah)"/>
+    <line x1="487" y1="60" x2="501" y2="60" class="ae" marker-end="url(#ah)"/>
+    <line x1="651" y1="60" x2="665" y2="60" class="ae" marker-end="url(#ah)"/>
+    <line x1="740" y1="95" x2="740" y2="175" class="ae" marker-end="url(#ah)"/>
+    <line x1="815" y1="210" x2="829" y2="210" class="ae" marker-end="url(#ah)"/>
+    <line x1="248" y1="95" x2="248" y2="175" class="ae" marker-end="url(#ah)"/><text x="256" y="139" class="al" text-anchor="start">원본 적재</text>
+    <line x1="248" y1="245" x2="248" y2="325" class="ae" marker-end="url(#ah)"/>
+    <line x1="323" y1="360" x2="337" y2="360" class="ae" marker-end="url(#ah)"/>
+    <line x1="487" y1="360" x2="501" y2="360" class="ae" marker-end="url(#ah)"/><text x="494" y="406" class="al" text-anchor="middle">모델 파일</text>
+    <line x1="651" y1="360" x2="665" y2="360" class="ae" marker-end="url(#ah)" marker-start="url(#ah)"/>
+    <line x1="576" y1="325" x2="576" y2="245" class="ae" marker-end="url(#ah)"/>
+    <line x1="614.3" y1="325" x2="701.7" y2="245" class="ae" marker-end="url(#ah)"/><text x="658" y="278" class="al" text-anchor="middle">검색·필터</text>
+    <line x1="537.7" y1="325" x2="450.3" y2="245" class="ae" marker-end="url(#ah)"/><text x="494" y="278" class="al" text-anchor="middle">클릭·선택</text>
+    <line x1="412" y1="175" x2="412" y2="95" class="ae" marker-end="url(#ah)"/>
+    <line x1="84" y1="175" x2="84" y2="95" class="ae dash" marker-end="url(#ah)"/><text x="92" y="139" class="al" text-anchor="start">매일</text>
+    <line x1="122.3" y1="245" x2="209.7" y2="325" class="ae dash" marker-end="url(#ah)"/><text x="166" y="278" class="al" text-anchor="middle">2주마다</text>
+    <g><rect x="14" y="30" width="140" height="60" rx="12" class="an rt"/><text x="84" y="58" class="at rt" text-anchor="middle">수집기</text><text x="84" y="75" class="as rt" text-anchor="middle">Steam · Twitch · 치지직</text></g>
+    <g><path d="M178,38 a70,8 0 0,1 140,0 v44 a70,8 0 0,1 -140,0 z" class="an rt"/><path d="M178,38 a70,8 0 0,0 140,0" class="acap rt"/><text x="248" y="63" class="at rt" text-anchor="middle">Kafka</text><text x="248" y="79" class="as rt" text-anchor="middle">채팅·리뷰·시청자</text></g>
+    <g><rect x="342" y="30" width="140" height="60" rx="12" class="an rt"/><text x="412" y="58" class="at rt" text-anchor="middle">Flink</text><text x="412" y="75" class="as rt" text-anchor="middle">1분 집계</text></g>
+    <g><path d="M506,38 a70,8 0 0,1 140,0 v44 a70,8 0 0,1 -140,0 z" class="an rt"/><path d="M506,38 a70,8 0 0,0 140,0" class="acap rt"/><text x="576" y="63" class="at rt" text-anchor="middle">Kafka</text><text x="576" y="79" class="as rt" text-anchor="middle">game-stats</text></g>
+    <g><rect x="670" y="30" width="140" height="60" rx="12" class="an rt"/><text x="740" y="58" class="at rt" text-anchor="middle">ES 적재기</text><text x="740" y="75" class="as rt" text-anchor="middle">Kafka → Elastic</text></g>
+    <g><rect x="14" y="180" width="140" height="60" rx="12" class="an ops"/><text x="84" y="208" class="at ops" text-anchor="middle">Airflow</text><text x="84" y="225" class="as ops" text-anchor="middle">작업 스케줄</text></g>
+    <g><path d="M178,188 a70,8 0 0,1 140,0 v44 a70,8 0 0,1 -140,0 z" class="an store"/><path d="M178,188 a70,8 0 0,0 140,0" class="acap store"/><text x="248" y="213" class="at store" text-anchor="middle">HDFS</text><text x="248" y="229" class="as store" text-anchor="middle">원본 보관</text></g>
+    <g><path d="M342,188 a70,8 0 0,1 140,0 v44 a70,8 0 0,1 -140,0 z" class="an rt"/><path d="M342,188 a70,8 0 0,0 140,0" class="acap rt"/><text x="412" y="213" class="at rt" text-anchor="middle">Kafka</text><text x="412" y="229" class="as rt" text-anchor="middle">user-events</text></g>
+    <g><path d="M506,188 a70,8 0 0,1 140,0 v44 a70,8 0 0,1 -140,0 z" class="an store"/><path d="M506,188 a70,8 0 0,0 140,0" class="acap store"/><text x="576" y="213" class="at store" text-anchor="middle">PostgreSQL</text><text x="576" y="229" class="as store" text-anchor="middle">세션·피드백</text></g>
+    <g><path d="M670,188 a70,8 0 0,1 140,0 v44 a70,8 0 0,1 -140,0 z" class="an store"/><path d="M670,188 a70,8 0 0,0 140,0" class="acap store"/><text x="740" y="213" class="at store" text-anchor="middle">Elasticsearch</text><text x="740" y="229" class="as store" text-anchor="middle">검색·최신 통계</text></g>
+    <g><rect x="834" y="180" width="140" height="60" rx="12" class="an ops"/><text x="904" y="208" class="at ops" text-anchor="middle">Kibana</text><text x="904" y="225" class="as ops" text-anchor="middle">운영 대시보드</text></g>
+    <g><rect x="178" y="330" width="140" height="60" rx="12" class="an batch"/><text x="248" y="358" class="at batch" text-anchor="middle">Spark</text><text x="248" y="375" class="as batch" text-anchor="middle">학습 데이터</text></g>
+    <g><rect x="342" y="330" width="140" height="60" rx="12" class="an ml"/><text x="412" y="358" class="at ml" text-anchor="middle">AI 모델 학습</text><text x="412" y="375" class="as ml" text-anchor="middle">HGB · SVD</text></g>
+    <g><rect x="506" y="330" width="140" height="60" rx="12" class="an svc"/><text x="576" y="358" class="at svc" text-anchor="middle">Django API</text><text x="576" y="375" class="as svc" text-anchor="middle">AI 점수 · 합산 · LLM</text></g>
+    <g><rect x="670" y="330" width="140" height="60" rx="12" class="an out"/><text x="740" y="358" class="at out" text-anchor="middle">Vue.js</text><text x="740" y="375" class="as out" text-anchor="middle">사용자 화면</text></g>
+  </svg>
+    </div>
+    <div class="arch-lg">
+      <span><i class="rt"></i>실시간 처리</span>
+      <span><i class="cyl"></i>저장소</span>
+      <span><i class="ml"></i>AI 모델</span>
+      <span><i class="out"></i>사용자 화면</span>
+      <span><i class="ops"></i>스케줄·운영</span>
+      <span>점선 화살표 = Airflow가 실행</span>
+    </div>
+  </section>
+
+  <section class="schedule" aria-label="데이터 갱신 주기">
+    <h2>데이터 갱신 주기</h2>
+    <div class="tw"><table>
+      <thead><tr><th>주기</th><th>데이터</th><th>쓰는 곳</th></tr></thead>
+      <tbody>
+        <tr><td>즉시</td><td>Twitch 채팅 수, 사용자 클릭·선택·제외</td><td>화제도, 내 추천 반영, 파티픽에서 많이 고르는 게임</td></tr>
+        <tr><td>1분</td><td>Flink 집계 결과 <code>game-stats</code></td><td>홈·트렌드·카드의 실시간 값과 갱신 시각</td></tr>
+        <tr><td>5분</td><td>방송 시청자 수 (후보 상위 500개), 동접 (인기 50개)</td><td>방송 급상승, 한국 방송 목록, 상세 24시간 추이</td></tr>
+        <tr><td>10분</td><td>새 리뷰 (인기 게임 우선)</td><td>최근 평판, 모델의 게임 통계</td></tr>
+        <tr><td>1시간 · 하루</td><td>동접 (다음 500개 · 나머지), 신작과 방송 카테고리 매칭</td><td>후보 게임 추가, 일일 보정 (Airflow)</td></tr>
+        <tr><td>검색할 때</td><td>보유 게임·플레이 시간, 원화 가격 (10분 캐시)</td><td>① 플레이어 등록, 예산 필터, 할인 배지</td></tr>
+        <tr><td>2주</td><td>AI 모델 재학습</td><td>전체 점수</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <div class="notes">
+    <p class="note"><b>실시간의 의미</b><span>수집한 데이터를 들어오는 즉시 처리해 1분 안에 추천과 화면에 반영합니다. 스팀은 폴링 간격만큼 늦을 수 있어 처리 지연과 데이터 신선도를 나눠 측정합니다.</span></p>
+    <p class="note"><b>데이터 양</b><span>시청자 수와 동접은 5분 폴링이라 양이 적어, 대량 유입은 Twitch 채팅이 맡습니다. Twitch 10개 채널을 1분 측정했을 때 평균 초당 <span class="num">36.2</span>건이었고(후보 게임 비중은 추가 측정 필요), 채널을 늘려 초당 수백 건을 목표로 합니다. 최대 처리량은 리뷰 리플레이로 초당 1천~1만 건 구간을 시험합니다.</span></p>
+    <p class="note"><b>트렌드 계산</b><span>초기에는 최근 1시간 평균 대비, 이력이 2주 쌓이면 평소 같은 시간대 대비 증가율을 씁니다. 채널별 반영량에 상한을 두고, 스팀 동접도 함께 오를 때만 "뜨는 게임"으로 봅니다. 방송이 없는 게임은 감점하지 않습니다.</span></p>
+    <p class="note"><b>AI와 실시간 값의 경계</b><span>모델의 게임 통계는 학습 때와 같은 리뷰 수 기준으로만 갱신합니다. 시청자·동접·채팅은 학습 기록이 없어 모델 입력에 넣지 않고, 화면 표시와 추천 이유, 검증 후의 작은 순위 보정에만 씁니다. 후보 생성은 규칙이고 신작은 별도 모델 없이 게임 정보로 점수를 받습니다.</span></p>
+    <p class="note"><b>개인 추천</b><span>같은 모델에서 그룹 합산만 건너뜁니다. 점수는 "상위 3%"처럼 유저 안 순위로 보여 주고, 보유 게임은 빼서 "덜 해본 보유 게임"으로 따로 보여 줍니다. 지금은 멀티 게임 안에서 추천하고, 싱글 게임은 데이터를 넓힌 뒤 추가합니다.</span></p>
+    <p class="note"><b>역할 분담</b><span>Flink는 1분~1일 구간, 180일처럼 긴 구간은 Spark가 맡습니다. 화면이 읽는 값은 Elastic, 재학습이 읽는 값은 HDFS에 둡니다. 세션과 피드백은 Django의 PostgreSQL에 저장합니다.</span></p>
+  </div>
+</div>
+
+</body></html>
