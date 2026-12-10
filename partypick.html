@@ -1,8 +1,11 @@
-<!doctype html><html data-theme="light"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>파티픽 서비스 흐름 · 박상범</title>
+<!doctype html><html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>파티픽 서비스 흐름</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
 <style>
 /* Layout: 왼쪽 레인 이름 + 5칸 그리드. 위 레인(미리 학습)의 모델이 아래 레인(추천) ③으로 내려감. 색은 파티픽 데모와 같음 */
 :root{
@@ -37,7 +40,7 @@ h1 span{color:var(--accent)}
 .tag.rule{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
 .tag.live{background:var(--amber-soft);color:var(--amber)}
 
-.tag.llm{background:var(--accent-soft);color:var(--ink);border:1px solid var(--accent)}
+.tag.llm{background:var(--llm-soft);color:var(--llm);border:1px solid var(--llm)}
 .tag.tech{background:transparent;color:var(--ink);border:1px solid var(--muted)}
 .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:12px}
 .note .num{font-family:var(--mono);font-weight:700}
@@ -65,6 +68,7 @@ code{font-family:var(--mono);font-size:11.5px;background:var(--bg);border-radius
 .node.ml p{color:var(--ink)}
 .node.out{background:var(--ink);border-color:var(--ink)}
 .node.out h3,.node.out p{color:var(--bg)}
+.node.out .tag.tech{color:var(--bg);border-color:var(--bg)}
 
 /* 같은 줄 다음 단계로 가는 화살표 */
 .node.next::after{content:"";position:absolute;top:50%;right:calc(var(--gap) / -2 - 7px);width:14px;height:14px;
@@ -128,6 +132,47 @@ code{font-family:var(--mono);font-size:11.5px;background:var(--bg);border-radius
 .arch-lg i.out{border-color:var(--ink);background:var(--ink)}
 .arch-lg i.ops{background:var(--bg)}
 .arch-lg i.cyl{border-radius:50%/30%}
+
+/* AI 모델 구조: 사용자 × 게임 한 쌍 → 피처 3종 → HGB → 확률 → 순위 → 개인/파티 */
+.model{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.model h2{margin:0;font-size:16px}
+.model .sub2{margin:0;color:var(--muted);font-size:12.5px}
+.mrow{display:grid;gap:10px}
+.mrow.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mrow.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mrow.one{grid-template-columns:minmax(0,420px);justify-content:center}
+.mbox{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;background:var(--bg);min-width:0}
+.mbox b{font-size:14px}
+.mbox span{font-size:12.5px;color:var(--muted)}
+.mbox em{font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--accent)}
+.mbox.feat{background:var(--accent-soft);border-color:var(--accent)}
+.mbox.feat span{color:var(--ink)}
+.mbox.core{background:var(--accent);border-color:var(--accent)}
+.mbox.core b,.mbox.core span{color:var(--accent-ink)}
+.mgroup{border:1.5px dashed var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.mgroup>small{color:var(--muted);font-size:12px}
+.mdown{text-align:center;color:var(--muted);font-size:15px;line-height:1}
+.mexp{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.mexp.col{flex-direction:column;gap:4px}
+.mexp.col span::before{content:"· "}
+@media (max-width:640px){.mrow.two,.mrow.three{grid-template-columns:minmax(0,1fr)}}
+.pcalc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}
+.pc{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ptitle{font-size:12.5px;font-weight:700;color:var(--ink);display:flex;gap:6px;align-items:center}
+.pwin{font-style:normal;font-size:10.5px;font-weight:700;background:var(--accent);color:var(--accent-ink);border-radius:5px;padding:0 6px}
+.pplot{position:relative;height:72px;display:flex;gap:6px;border-bottom:1px solid var(--muted)}
+.pcol{flex:1;position:relative}
+.pfill{position:absolute;left:0;right:0;bottom:0;background:var(--accent);border-radius:3px 3px 0 0}
+.pgap{position:absolute;left:0;right:0;background:repeating-linear-gradient(45deg,var(--amber) 0 2px,transparent 2px 5px);box-shadow:inset 0 0 0 1px var(--amber)}
+.ptau{position:absolute;left:-4px;right:-4px;bottom:50%;border-top:1.5px dashed var(--ink)}
+.pvals{display:flex;gap:6px;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.pvals span{flex:1;text-align:center}
+.pres{font-size:12px;color:var(--muted)}
+.pres strong{color:var(--ink);font-family:var(--mono)}
+.plg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--muted);margin-top:2px}
+.plg i{display:inline-block;vertical-align:middle;margin-right:4px}
+.lg-tau{width:16px;border-top:1.5px dashed var(--ink)}
+.lg-gap{width:10px;height:10px;background:repeating-linear-gradient(45deg,var(--amber) 0 2px,transparent 2px 5px);box-shadow:inset 0 0 0 1px var(--amber)}
 </style>
 
 <div class="wrap">
@@ -146,95 +191,122 @@ code{font-family:var(--mono);font-size:11.5px;background:var(--bg);border-radius
   </header>
 
   <main class="board">
-    <div class="lane"><b>2주마다</b><small>배치 재학습<br>Airflow가 실행·검증·배포 관리</small></div>
+    <div class="lane"><b>배치</b><small>매일 정제·집계<br>2주마다 재학습<br>Airflow가 실행·검증·배포 관리</small></div>
 
     <div class="node next">
-      <h3>스팀 리뷰 <span class="num">2,177만</span> 건</h3>
-      <p>유저 186만 명 · 2010~2022<br>Kaggle 공개 데이터 + 실시간으로 모은 리뷰</p>
-      <div class="tags"><span class="tag tech">Hadoop HDFS</span></div>
+      <h3>스팀 리뷰 데이터</h3>
+      <p>리뷰 수·유저 수·기간은 데이터셋 확정 후 측정 예정<br>Kaggle 공개 데이터 + 실시간으로 모은 리뷰<br><code>/raw</code> 원본 → 정제·일 단위 집계 → <code>/clean</code></p>
+      <div class="tags"><span class="tag tech">Hadoop HDFS</span><span class="tag tech">Spark</span></div>
     </div>
     <div class="node next">
       <h3>학습 데이터 만들기</h3>
-      <p>좋아함 = 추천 + 2시간 이상 플레이<br>피처 31개 (취향 일치·인기·평판)<br>180일 통계는 일 단위 집계를 합산</p>
+      <p><code>/clean</code> → <code>/features</code><br>좋아함 = 추천 + 기준 시간 이상 플레이 (1·2·5시간 비교 후 확정)<br>피처 그룹: 취향 일치 (SVD 유사도·태그 유사도) · 인기·평판 (개수는 검증 결과로 정함)<br>180일 통계는 일 단위 집계를 합산</p>
       <div class="tags"><span class="tag tech">Spark</span></div>
     </div>
     <div class="node ml drop">
-      <h3>AI 모델 2개</h3>
-      <p><b>취향 예측</b>: "6개월 안에 이 게임을 하고 좋아할 확률"<br><b>협업 필터링</b>: 비슷한 게임·유저를 찾는 임베딩</p>
+      <h3>AI 모델</h3>
+      <p><b>취향 예측</b>: "일정 기간 안에 이 게임을 하고 좋아할 확률" (기간은 데이터 기간 확인 후 확정, 초안 6개월)<br><b>협업 필터링</b>: 비슷한 게임·유저를 찾는 임베딩 (유사도를 취향 예측의 입력으로 씀)<br><b>추가 실험</b>: 신작용 텍스트 임베딩, SVD 대신 신경망 임베딩 (NDCG가 오를 때만 채택)</p>
       <span class="dropnote">↓ ③ 멤버별 취향 점수에 사용</span>
-      <div class="tags"><span class="tag ml">HGB 시드 5개</span><span class="tag ml">SVD 32차원</span><span class="tag tech">Airflow</span></div>
+      <div class="tags"><span class="tag ml">HGB 시드 1개로 시작</span><span class="tag ml">SVD 16·32·64 비교</span><span class="tag tech">Airflow</span></div>
     </div>
     <div class="perf">
-      <b>인기순 추천보다 <span class="num">1.4</span>배 정확</b>
-      <small>test NDCG@10 <span class="num">0.077</span> vs <span class="num">0.055</span> · 5명 중 1명은 실제로 할 게임이 상위 10개 안에<br>협업 필터링 피처 추가 시 valid NDCG@10 <span class="num">+0.0074</span></small>
+      <b>평가 기준: 인기순 추천과 NDCG@10 비교</b>
+      <small>test NDCG@10으로 인기순 기준선보다 나은지 확인<br>추가 실험은 valid NDCG@10이 오를 때만 채택 · 수치는 학습 후 기입<br>라벨 기준 시간·예측 기간·SVD 차원·시드 수는 초기값이고 valid NDCG@10으로 확정 (시드는 결과 차이가 클 때만 늘림)</small>
     </div>
 
     <div class="lane"><b>검색할 때마다</b><small>1명이면 개인 추천<br>2~8명이면 파티 추천</small></div>
 
     <div class="node next">
       <h3>① 플레이어 등록</h3>
-      <p>스팀 프로필 → 보유 게임·플레이 시간<br>2시간 이상 플레이를 "좋아함"으로 근사해 모델 입력으로 변환</p>
-      <div class="tags"><span class="tag live">Steam Web API</span><span class="tag tech">Vue</span><span class="tag tech">Django</span></div>
+      <p>스팀 프로필(또는 Steam 로그인) → 보유 게임·플레이 시간<br>라벨과 같은 기준 시간 이상 플레이를 "좋아함"으로 근사해 모델 입력으로 변환<br>스팀이 없으면 좋아하는 장르·플랫폼·보유 게임을 직접 입력<br>프로필·게임 목록이 비공개면 공개 방법을 안내하고 직접 입력으로 전환</p>
+      <div class="tags"><span class="tag rule">규칙</span><span class="tag live">Steam Web API</span><span class="tag tech">Vue</span><span class="tag tech">Django</span></div>
     </div>
     <div class="node next">
       <h3>② 조건 필터</h3>
-      <p>인원·플랫폼·언어·예산으로 멀티 게임 <span class="num">7,676</span>개에서 추림<br>자연어 검색은 LLM이 필터로 변환</p>
+      <p>인원·플랫폼·언어·예산으로 멀티 게임 후보에서 추림 (후보 수 측정 예정)<br>가격은 수집기가 Elastic에 모아 둔 값으로 거름<br>자연어 검색은 LLM이 필터로 변환</p>
       <div class="tags"><span class="tag rule">규칙</span><span class="tag llm">LLM</span><span class="tag tech">Elastic</span></div>
     </div>
     <div class="node next ml">
       <h3>③ 멤버별 취향 점수</h3>
-      <p>같은 모델을 멤버 수만큼 실행, 1명당 약 <span class="num">0.2</span>초<br>게임 통계는 Elastic의 최신 값으로 덮어써 재학습 없이 지금을 반영</p>
-      <div class="tags"><span class="tag ml">ML 모델</span><span class="tag live">최신 통계</span></div>
+      <p>같은 모델을 멤버 수만큼 실행 (1명당 처리 시간 측정 예정)<br>조건 필터 전 전체 후보로 유저 안 순위를 구하고, ② 조건을 통과한 게임만 보여 줌<br>게임 통계는 Elastic의 최신 값으로 덮어써 재학습 없이 지금을 반영<br>직접 입력한 멤버는 장르·태그 일치 규칙 점수를 씀</p>
+      <div class="tags"><span class="tag ml">ML 모델</span><span class="tag rule">규칙</span><span class="tag live">최신 통계</span><span class="tag tech">Django</span></div>
     </div>
     <div class="node next">
       <h3>④ 합산 + 트렌드 보정</h3>
-      <p>유저 안 순위를 <b>평균 − λ × 부족분</b>으로 합침 (혼자면 생략)<br>트렌드 보정은 효과 검증 후 적용</p>
-      <div class="tags"><span class="tag rule">규칙</span><span class="tag live">트렌드</span></div>
+      <p>멤버 점수를 합쳐 파티 점수를 만듦 (혼자면 생략)<br>평균을 기본으로, 한 명이라도 크게 싫어하면 깎음 (계산 예시는 아래 AI 모델 구조)<br>실험: 공식 상위 20개 중 LLM이 파티에 맞는 10개를 다시 고름 (그룹 NDCG가 높을 때만 채택)<br>보유·비용은 규칙으로 더하고, 트렌드 보정은 효과 검증 후 적용</p>
+      <div class="tags"><span class="tag rule">규칙</span><span class="tag llm">LLM 최종 선택 실험</span><span class="tag live">트렌드</span></div>
     </div>
     <div class="node out">
       <h3>⑤ 추천 결과</h3>
-      <p>매치 점수 · 멤버별 적합도 · 추가 비용<br>근거는 모델 입력 기여 분해, 문장은 그 사실로 LLM이 작성</p>
-      <div class="tags"><span class="tag ml">기여 분해</span><span class="tag llm">LLM</span></div>
+      <p>매치 점수 · 멤버별 적합도 · 추가 비용<br>파티는 "이 게임으로 할게요" 버튼으로 최종 선택을 남김<br>근거는 모델 입력 기여 분해, 문장은 그 사실로 LLM이 작성</p>
+      <div class="tags"><span class="tag ml">기여 분해</span><span class="tag llm">LLM</span><span class="tag tech">Vue</span></div>
     </div>
 
     <div class="lane"><b>실시간</b><small>들어오는 즉시 처리<br>(스트리밍)</small></div>
 
     <div class="node next daily">
       <h3>수집</h3>
-      <p><b>Twitch 채팅</b>: 대량 유입, 메시지 수만 사용<br><b>Twitch·치지직</b>: 시청자 수, 한국 방송<br><b>스팀</b>: 리뷰·동접·가격·신작<br><b>Django</b>: 클릭·선택·제외</p>
+      <p><b>Twitch</b>: 카테고리·시청자 수·채팅 (대량 유입, 메시지 수만 사용)<br><b>치지직·SOOP</b>: 카테고리·시청자 수·라이브 수 (한국 방송)<br><b>스팀</b>: 리뷰·동접·가격·신작·게임 정보<br><b>IGDB</b>: 게임 인원 수, 스팀 게임 매핑<br><b>Django</b>: 클릭·최종 선택·좋아요·제외·찜<br>플랫폼마다 어댑터를 두고 같은 형식으로 보냄</p>
       <div class="tags"><span class="tag live">폴링 + 채팅 스트림</span></div>
     </div>
     <div class="node next daily">
       <h3>이벤트 버스</h3>
-      <p class="topics"><code>chat-counts</code> <code>stream-viewers</code> <code>player-counts</code> <code>reviews</code> <code>prices</code> <code>new-apps</code> <code>user-events</code></p>
-      <p>리뷰 리플레이로 부하 시험</p>
+      <p class="topics"><code>chat-counts</code> <code>stream-viewers</code> <code>player-counts</code> <code>reviews</code> <code>prices</code> <code>new-apps</code> <code>user-events</code> <code>game-stats</code></p>
+      <p>방송 3곳은 <code>platform</code> 필드로 구분하는 공통 형식<br>리뷰 리플레이로 부하 시험</p>
       <div class="tags"><span class="tag tech">Kafka</span></div>
     </div>
     <div class="node next daily">
       <h3>스트림 처리</h3>
-      <p>채널 → 현재 게임 조인 · 중복 제거<br>1분 단위 집계 → <code>game-stats</code><br>방송 급상승·할인 시작·신작 감지</p>
-      <div class="tags"><span class="tag tech">Flink</span></div>
+      <p>플랫폼 카테고리 → 스팀 게임 매핑 · 채팅 채널 → 현재 게임 조인 · 중복 제거<br>1분 단위 집계 → <code>game-stats</code><br>플랫폼별 급상승·할인 시작·신작 감지</p>
+      <div class="tags"><span class="tag rule">규칙</span><span class="tag tech">Flink</span></div>
     </div>
     <div class="node next daily">
       <span class="up" aria-hidden="true"></span>
       <h3>빠른 조회 저장소</h3>
-      <p>게임 검색·필터, 최신 게임 통계<br>동접·시청자 시계열, 지금 방송 목록<br>화면은 1분마다 다시 읽음</p>
-      <span class="upnote">↑ ② 필터, ③ 게임 통계, ④ 트렌드 보정에 사용</span>
+      <p>게임 검색·필터, 최신 게임 통계·가격·할인<br>동접·시청자 시계열, 지금 방송 목록<br>화면은 1분마다 다시 읽음</p>
+      <span class="upnote">↑ ② 필터, ③ 게임 통계, ④ 트렌드 보정, 찜 알림에 사용</span>
       <div class="tags"><span class="tag tech">Elastic</span></div>
     </div>
     <div class="node daily">
       <h3>보관 · 모니터링</h3>
-      <p>원본은 일 단위 파일로 쌓아 2주 재학습에 사용<br>유입량·처리 지연·추천 클릭률 확인</p>
-      <div class="tags"><span class="tag tech">HDFS</span><span class="tag tech">Kibana</span></div>
+      <p>원본은 일 단위 파일로 HDFS <code>/raw</code>에 쌓아 2주 재학습에 사용<br>유입량·처리 지연·추천 클릭률 확인</p>
+      <div class="tags"><span class="tag tech">HDFS</span><span class="tag tech">Airflow</span><span class="tag tech">Kibana</span></div>
     </div>
   </main>
 
+  <section class="model" aria-label="AI 모델 구조">
+    <h2>AI 모델 구조</h2>
+    <p class="sub2">멤버 한 명과 후보 게임 하나마다 숫자 몇 개를 만들고, HGB가 이 숫자들을 함께 보고 좋아할 확률을 냅니다. HGB에는 벡터가 아니라 숫자 한 줄이 들어갑니다.</p>
+    <div class="mrow two">
+      <div class="mbox"><b>스팀 프로필</b><span>보유 게임 · 플레이 시간 (스팀이 없으면 직접 고른 장르)</span></div>
+      <div class="mbox"><b>후보 게임</b><span>다른 유저들의 플레이 기록 · 장르·태그 · 리뷰 통계</span></div>
+    </div>
+    <div class="mdown" aria-hidden="true">↓</div>
+    <div class="mgroup">
+      <small>피처: 사용자 × 게임 한 쌍마다 계산</small>
+      <div class="mrow three">
+        <div class="mbox feat"><b>취향 일치 · 행동</b><span>SVD 유사도: 나와 비슷한 사람들이 이 게임을 좋아했나. 유저 벡터는 좋아한 게임 벡터를 플레이 시간으로 가중 평균</span><em>숫자 1개</em></div>
+        <div class="mbox feat"><b>취향 일치 · 내용</b><span>태그 유사도: 내가 좋아한 게임과 장르·태그가 겹치나. 신작, 스팀 없는 플레이어, 추천 이유 문장에 필요</span><em>숫자 1개 이상</em></div>
+        <div class="mbox feat"><b>인기 · 평판</b><span>리뷰 수, 긍정 비율, 최근 리뷰 수·긍정 비율. 서비스할 때는 Elastic 최신 값으로 덮어씀</span><em>숫자 몇 개</em></div>
+      </div>
+    </div>
+    <div class="mdown" aria-hidden="true">↓</div>
+    <div class="mrow one"><div class="mbox core"><b>HGB 모델</b><span>세 그룹의 숫자를 함께 보고 "일정 기간 안에 이 게임을 하고 좋아할 확률"을 예측</span></div></div>
+    <div class="mdown" aria-hidden="true">↓</div>
+    <div class="mrow one"><div class="mbox"><b>유저 안 순위</b><span>한 사람의 전체 후보(조건 필터 전)를 확률 순으로 줄 세운 등수. 예: 5,000개 중 150등이면 상위 3%. 다른 사람과 비교하지 않음<br>사람마다 확률이 나오는 크기가 달라서, 그룹으로 합치기 전에 모두 같은 0~100% 척도로 맞추는 단계. 스팀 없는 멤버의 규칙 점수도 같은 방식으로 바꿈</span></div></div>
+    <div class="mdown" aria-hidden="true">↓</div>
+    <div class="mrow two">
+      <div class="mbox"><b>1명: 개인 추천</b><span>순위 그대로 보여 주고, 보유 게임은 따로 표시</span></div>
+      <div class="mbox"><b>2~8명: 파티 추천</b><span>멤버 점수를 평균 − λ × 부족분으로 합산하고 보유·비용을 규칙으로 더함. 실험: 공식 상위 20개 중 LLM이 파티에 맞는 10개를 다시 고름</span><div class="pcalc" role="img" aria-label="파티 점수 예시: 게임 X는 4명 모두 0.7이라 0.70, 게임 Y는 0.95 세 명과 0.1 한 명이라 평균 0.74에서 부족분 0.4를 빼 0.34. X가 1등"><div class="pc"><div class="ptitle">게임 X <i class="pwin">1등</i></div><div class="pplot"><span class="pcol"><i class="pfill" style="height:70%"></i></span><span class="pcol"><i class="pfill" style="height:70%"></i></span><span class="pcol"><i class="pfill" style="height:70%"></i></span><span class="pcol"><i class="pfill" style="height:70%"></i></span><i class="ptau"></i></div><div class="pvals"><span>0.7</span><span>0.7</span><span>0.7</span><span>0.7</span></div><div class="pres">평균 0.70 − 부족분 0 = <strong>0.70</strong></div></div><div class="pc"><div class="ptitle">게임 Y</div><div class="pplot"><span class="pcol"><i class="pfill" style="height:95%"></i></span><span class="pcol"><i class="pfill" style="height:95%"></i></span><span class="pcol"><i class="pfill" style="height:95%"></i></span><span class="pcol"><i class="pfill" style="height:10%"></i><i class="pgap" style="bottom:10%;height:40%"></i></span><i class="ptau"></i></div><div class="pvals"><span>0.95</span><span>0.95</span><span>0.95</span><span>0.1</span></div><div class="pres">평균 0.74 − 부족분 0.4 = <strong>0.34</strong></div></div></div><div class="plg"><span><i class="lg-tau"></i>기준 τ = 0.5 (자기 후보 중 딱 중간)</span><span><i class="lg-gap"></i>부족분 = 가장 낮은 멤버가 기준에 모자란 만큼</span></div><div class="plg">평균만 보면 Y가 높지만, 한 명이 거의 꼴찌로 싫어해서 X가 1등 · 예시는 λ = 1, λ·τ는 가상 그룹으로 고름</div></div>
+    </div>
+    <div class="mexp col"><b>추가 실험 (NDCG가 오를 때만 채택)</b><span>텍스트 임베딩 (취향 일치 · 내용에 추가): 게임 설명·태그 문장을 사전학습된 문장 임베딩 모델로 벡터화하고, 내가 좋아한 게임들과 후보 게임의 문장 유사도를 숫자 1개로 추가. 플레이 기록이 없는 신작도 계산 가능. 태그 유사도는 추천 이유와 스팀 없는 플레이어에 필요해 그대로 유지</span><span>신경망 임베딩 (취향 일치 · 행동을 교체): SVD 대신 신경망(예: Two-Tower)으로 유저·게임 벡터를 학습해 SVD 유사도를 교체</span><span>LLM 최종 선택 (2~8명: 파티 추천의 마지막 순서): 공식 상위 20개를 멤버별 순위·보유·가격·태그·트렌드 사실로 LLM에 주고 10개를 골라 순서를 정하게 함. 임베딩 벡터는 LLM이 뜻을 읽지 못해 넣지 않음. ⑤ 추천 이유를 쓰는 호출과 합쳐 추가 호출 없음. 목록 밖 게임은 버리고, 실패하거나 느리면 공식 순서를 씀. 채택하면 "추천 순"은 LLM 순서, 매치 점수는 참고 값</span></div>  </section>
+
   <section class="arch" aria-label="시스템 구성도">
-    <div class="arch-head"><h2>시스템 구성도</h2><span>데이터가 수집되어 화면에 보이기까지 · 기술 9개가 맡는 자리</span></div>
+    <div class="arch-head"><h2>시스템 구성도</h2><span>데이터가 수집되어 화면에 보이기까지 · 기술 10개가 맡는 자리</span></div>
     <div class="tw">
   <svg viewBox="0 0 1000 410" role="img" aria-label="파티픽 시스템 구성도: 수집기에서 Kafka, Flink, Elasticsearch를 거쳐 Django와 Vue로 가고, Kafka 원본은 HDFS와 Spark를 거쳐 2주마다 AI 모델을 다시 학습한다">
     <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahp"/></marker></defs>
-    <text x="988" y="20" class="lane" text-anchor="end">실시간</text><text x="988" y="170" class="lane" text-anchor="end">저장 · 운영</text><text x="988" y="320" class="lane" text-anchor="end">2주마다 재학습 → 검색할 때 추천</text>
+    <text x="988" y="20" class="lane" text-anchor="end">실시간</text><text x="988" y="170" class="lane" text-anchor="end">저장 · 운영</text><text x="988" y="320" class="lane" text-anchor="end">배치 (매일 정제 · 2주마다 재학습) → 검색할 때 추천</text>
     <line x1="159" y1="60" x2="173" y2="60" class="ae" marker-end="url(#ah)"/>
     <line x1="323" y1="60" x2="337" y2="60" class="ae" marker-end="url(#ah)"/>
     <line x1="487" y1="60" x2="501" y2="60" class="ae" marker-end="url(#ah)"/>
@@ -242,7 +314,7 @@ code{font-family:var(--mono);font-size:11.5px;background:var(--bg);border-radius
     <line x1="740" y1="95" x2="740" y2="175" class="ae" marker-end="url(#ah)"/>
     <line x1="815" y1="210" x2="829" y2="210" class="ae" marker-end="url(#ah)"/>
     <line x1="248" y1="95" x2="248" y2="175" class="ae" marker-end="url(#ah)"/><text x="256" y="139" class="al" text-anchor="start">원본 적재</text>
-    <line x1="248" y1="245" x2="248" y2="325" class="ae" marker-end="url(#ah)"/>
+    <line x1="248" y1="245" x2="248" y2="325" class="ae" marker-end="url(#ah)" marker-start="url(#ah)"/>
     <line x1="323" y1="360" x2="337" y2="360" class="ae" marker-end="url(#ah)"/>
     <line x1="487" y1="360" x2="501" y2="360" class="ae" marker-end="url(#ah)"/><text x="494" y="406" class="al" text-anchor="middle">모델 파일</text>
     <line x1="651" y1="360" x2="665" y2="360" class="ae" marker-end="url(#ah)" marker-start="url(#ah)"/>
@@ -251,19 +323,19 @@ code{font-family:var(--mono);font-size:11.5px;background:var(--bg);border-radius
     <line x1="537.7" y1="325" x2="450.3" y2="245" class="ae" marker-end="url(#ah)"/><text x="494" y="278" class="al" text-anchor="middle">클릭·선택</text>
     <line x1="412" y1="175" x2="412" y2="95" class="ae" marker-end="url(#ah)"/>
     <line x1="84" y1="175" x2="84" y2="95" class="ae dash" marker-end="url(#ah)"/><text x="92" y="139" class="al" text-anchor="start">매일</text>
-    <line x1="122.3" y1="245" x2="209.7" y2="325" class="ae dash" marker-end="url(#ah)"/><text x="166" y="278" class="al" text-anchor="middle">2주마다</text>
-    <g><rect x="14" y="30" width="140" height="60" rx="12" class="an rt"/><text x="84" y="58" class="at rt" text-anchor="middle">수집기</text><text x="84" y="75" class="as rt" text-anchor="middle">Steam · Twitch · 치지직</text></g>
+    <line x1="122.3" y1="245" x2="209.7" y2="325" class="ae dash" marker-end="url(#ah)"/><text x="166" y="278" class="al" text-anchor="middle">매일 · 2주마다</text>
+    <g><rect x="14" y="30" width="140" height="60" rx="12" class="an rt"/><text x="84" y="58" class="at rt" text-anchor="middle">수집기</text><text x="84" y="75" class="as rt" text-anchor="middle">스팀 · 방송 3곳 · IGDB</text></g>
     <g><path d="M178,38 a70,8 0 0,1 140,0 v44 a70,8 0 0,1 -140,0 z" class="an rt"/><path d="M178,38 a70,8 0 0,0 140,0" class="acap rt"/><text x="248" y="63" class="at rt" text-anchor="middle">Kafka</text><text x="248" y="79" class="as rt" text-anchor="middle">채팅·리뷰·시청자</text></g>
     <g><rect x="342" y="30" width="140" height="60" rx="12" class="an rt"/><text x="412" y="58" class="at rt" text-anchor="middle">Flink</text><text x="412" y="75" class="as rt" text-anchor="middle">1분 집계</text></g>
     <g><path d="M506,38 a70,8 0 0,1 140,0 v44 a70,8 0 0,1 -140,0 z" class="an rt"/><path d="M506,38 a70,8 0 0,0 140,0" class="acap rt"/><text x="576" y="63" class="at rt" text-anchor="middle">Kafka</text><text x="576" y="79" class="as rt" text-anchor="middle">game-stats</text></g>
     <g><rect x="670" y="30" width="140" height="60" rx="12" class="an rt"/><text x="740" y="58" class="at rt" text-anchor="middle">ES 적재기</text><text x="740" y="75" class="as rt" text-anchor="middle">Kafka → Elastic</text></g>
-    <g><rect x="14" y="180" width="140" height="60" rx="12" class="an ops"/><text x="84" y="208" class="at ops" text-anchor="middle">Airflow</text><text x="84" y="225" class="as ops" text-anchor="middle">작업 스케줄</text></g>
-    <g><path d="M178,188 a70,8 0 0,1 140,0 v44 a70,8 0 0,1 -140,0 z" class="an store"/><path d="M178,188 a70,8 0 0,0 140,0" class="acap store"/><text x="248" y="213" class="at store" text-anchor="middle">HDFS</text><text x="248" y="229" class="as store" text-anchor="middle">원본 보관</text></g>
+    <g><rect x="14" y="180" width="140" height="60" rx="12" class="an ops"/><text x="84" y="208" class="at ops" text-anchor="middle">Airflow</text><text x="84" y="225" class="as ops" text-anchor="middle">재학습 · 데이터 DAG</text></g>
+    <g><path d="M178,188 a70,8 0 0,1 140,0 v44 a70,8 0 0,1 -140,0 z" class="an store"/><path d="M178,188 a70,8 0 0,0 140,0" class="acap store"/><text x="248" y="213" class="at store" text-anchor="middle">HDFS</text><text x="248" y="229" class="as store" text-anchor="middle">원본 · 정제 · 피처</text></g>
     <g><path d="M342,188 a70,8 0 0,1 140,0 v44 a70,8 0 0,1 -140,0 z" class="an rt"/><path d="M342,188 a70,8 0 0,0 140,0" class="acap rt"/><text x="412" y="213" class="at rt" text-anchor="middle">Kafka</text><text x="412" y="229" class="as rt" text-anchor="middle">user-events</text></g>
-    <g><path d="M506,188 a70,8 0 0,1 140,0 v44 a70,8 0 0,1 -140,0 z" class="an store"/><path d="M506,188 a70,8 0 0,0 140,0" class="acap store"/><text x="576" y="213" class="at store" text-anchor="middle">PostgreSQL</text><text x="576" y="229" class="as store" text-anchor="middle">세션·피드백</text></g>
+    <g><path d="M506,188 a70,8 0 0,1 140,0 v44 a70,8 0 0,1 -140,0 z" class="an store"/><path d="M506,188 a70,8 0 0,0 140,0" class="acap store"/><text x="576" y="213" class="at store" text-anchor="middle">PostgreSQL</text><text x="576" y="229" class="as store" text-anchor="middle">세션·피드백·찜</text></g>
     <g><path d="M670,188 a70,8 0 0,1 140,0 v44 a70,8 0 0,1 -140,0 z" class="an store"/><path d="M670,188 a70,8 0 0,0 140,0" class="acap store"/><text x="740" y="213" class="at store" text-anchor="middle">Elasticsearch</text><text x="740" y="229" class="as store" text-anchor="middle">검색·최신 통계</text></g>
     <g><rect x="834" y="180" width="140" height="60" rx="12" class="an ops"/><text x="904" y="208" class="at ops" text-anchor="middle">Kibana</text><text x="904" y="225" class="as ops" text-anchor="middle">운영 대시보드</text></g>
-    <g><rect x="178" y="330" width="140" height="60" rx="12" class="an batch"/><text x="248" y="358" class="at batch" text-anchor="middle">Spark</text><text x="248" y="375" class="as batch" text-anchor="middle">학습 데이터</text></g>
+    <g><rect x="178" y="330" width="140" height="60" rx="12" class="an batch"/><text x="248" y="358" class="at batch" text-anchor="middle">Spark</text><text x="248" y="375" class="as batch" text-anchor="middle">정제 · 피처 생성</text></g>
     <g><rect x="342" y="330" width="140" height="60" rx="12" class="an ml"/><text x="412" y="358" class="at ml" text-anchor="middle">AI 모델 학습</text><text x="412" y="375" class="as ml" text-anchor="middle">HGB · SVD</text></g>
     <g><rect x="506" y="330" width="140" height="60" rx="12" class="an svc"/><text x="576" y="358" class="at svc" text-anchor="middle">Django API</text><text x="576" y="375" class="as svc" text-anchor="middle">AI 점수 · 합산 · LLM</text></g>
     <g><rect x="670" y="330" width="140" height="60" rx="12" class="an out"/><text x="740" y="358" class="at out" text-anchor="middle">Vue.js</text><text x="740" y="375" class="as out" text-anchor="middle">사용자 화면</text></g>
@@ -275,7 +347,8 @@ code{font-family:var(--mono);font-size:11.5px;background:var(--bg);border-radius
       <span><i class="ml"></i>AI 모델</span>
       <span><i class="out"></i>사용자 화면</span>
       <span><i class="ops"></i>스케줄·운영</span>
-      <span>점선 화살표 = Airflow가 실행</span>
+      <span>점선 화살표 = Airflow가 실행 (매일: 원본 보관·정제·일 단위 집계·일일 보정, 2주마다: 재학습)</span>
+      <span>Django는 검색할 때 Steam Web API(보유 게임, 상위 카드 가격 확인)와 LLM API를 직접 호출</span>
     </div>
   </section>
 
@@ -284,25 +357,48 @@ code{font-family:var(--mono);font-size:11.5px;background:var(--bg);border-radius
     <div class="tw"><table>
       <thead><tr><th>주기</th><th>데이터</th><th>쓰는 곳</th></tr></thead>
       <tbody>
-        <tr><td>즉시</td><td>Twitch 채팅 수, 사용자 클릭·선택·제외</td><td>화제도, 내 추천 반영, 파티픽에서 많이 고르는 게임</td></tr>
-        <tr><td>1분</td><td>Flink 집계 결과 <code>game-stats</code></td><td>홈·트렌드·카드의 실시간 값과 갱신 시각</td></tr>
-        <tr><td>5분</td><td>방송 시청자 수 (후보 상위 500개), 동접 (인기 50개)</td><td>방송 급상승, 한국 방송 목록, 상세 24시간 추이</td></tr>
-        <tr><td>10분</td><td>새 리뷰 (인기 게임 우선)</td><td>최근 평판, 모델의 게임 통계</td></tr>
-        <tr><td>1시간 · 하루</td><td>동접 (다음 500개 · 나머지), 신작과 방송 카테고리 매칭</td><td>후보 게임 추가, 일일 보정 (Airflow)</td></tr>
-        <tr><td>검색할 때</td><td>보유 게임·플레이 시간, 원화 가격 (10분 캐시)</td><td>① 플레이어 등록, 예산 필터, 할인 배지</td></tr>
-        <tr><td>2주</td><td>AI 모델 재학습</td><td>전체 점수</td></tr>
+        <tr><td>즉시</td><td>Twitch 채팅 수, 사용자 클릭·최종 선택·좋아요·제외·찜</td><td>화제도, 내 추천 반영, 파티픽에서 많이 고르는 게임</td></tr>
+        <tr><td>1분</td><td>Flink 집계 결과 <code>game-stats</code></td><td>홈·트렌드·카드·비교의 실시간 값과 갱신 시각, 찜한 게임의 할인 시작·급상승 알림</td></tr>
+        <tr><td>5분</td><td>방송 시청자 수·라이브 수 (Twitch는 후보 상위 500개, 치지직·SOOP는 시청자 순 라이브 목록), 동접 (인기 50개)</td><td>플랫폼별 방송 급상승, 한국 방송 목록, 상세 24시간 추이</td></tr>
+        <tr><td>10분</td><td>새 리뷰 (인기 게임 우선)</td><td>최근 평판, 모델의 게임 통계, 재학습 데이터</td></tr>
+        <tr><td>1시간 · 하루</td><td>가격·할인 (스팀), 동접 (다음 500개 · 나머지), 신작과 방송 카테고리 매칭, 게임 정보·인원 수 (스팀·IGDB), 원본을 HDFS <code>/raw</code>에 보관하고 <code>/clean</code>에 정제·일 단위 집계</td><td>예산 필터, 할인 배지, 방금 할인 시작, 후보 게임 추가, 매핑 표 갱신, 일일 보정 (Airflow 데이터 DAG)</td></tr>
+        <tr><td>검색할 때</td><td>보유 게임·플레이 시간, 화면에 보이는 상위 카드의 원화 가격 다시 확인 (10분 캐시)</td><td>① 플레이어 등록, 카드의 추가 비용</td></tr>
+        <tr><td>2주</td><td>AI 모델 재학습 (검증을 통과할 때만 배포)</td><td>전체 점수 (Airflow 재학습 DAG)</td></tr>
       </tbody>
     </table></div>
   </section>
 
   <div class="notes">
     <p class="note"><b>실시간의 의미</b><span>수집한 데이터를 들어오는 즉시 처리해 1분 안에 추천과 화면에 반영합니다. 스팀은 폴링 간격만큼 늦을 수 있어 처리 지연과 데이터 신선도를 나눠 측정합니다.</span></p>
-    <p class="note"><b>데이터 양</b><span>시청자 수와 동접은 5분 폴링이라 양이 적어, 대량 유입은 Twitch 채팅이 맡습니다. Twitch 10개 채널을 1분 측정했을 때 평균 초당 <span class="num">36.2</span>건이었고(후보 게임 비중은 추가 측정 필요), 채널을 늘려 초당 수백 건을 목표로 합니다. 최대 처리량은 리뷰 리플레이로 초당 1천~1만 건 구간을 시험합니다.</span></p>
-    <p class="note"><b>트렌드 계산</b><span>초기에는 최근 1시간 평균 대비, 이력이 2주 쌓이면 평소 같은 시간대 대비 증가율을 씁니다. 채널별 반영량에 상한을 두고, 스팀 동접도 함께 오를 때만 "뜨는 게임"으로 봅니다. 방송이 없는 게임은 감점하지 않습니다.</span></p>
-    <p class="note"><b>AI와 실시간 값의 경계</b><span>모델의 게임 통계는 학습 때와 같은 리뷰 수 기준으로만 갱신합니다. 시청자·동접·채팅은 학습 기록이 없어 모델 입력에 넣지 않고, 화면 표시와 추천 이유, 검증 후의 작은 순위 보정에만 씁니다. 후보 생성은 규칙이고 신작은 별도 모델 없이 게임 정보로 점수를 받습니다.</span></p>
-    <p class="note"><b>개인 추천</b><span>같은 모델에서 그룹 합산만 건너뜁니다. 점수는 "상위 3%"처럼 유저 안 순위로 보여 주고, 보유 게임은 빼서 "덜 해본 보유 게임"으로 따로 보여 줍니다. 지금은 멀티 게임 안에서 추천하고, 싱글 게임은 데이터를 넓힌 뒤 추가합니다.</span></p>
-    <p class="note"><b>역할 분담</b><span>Flink는 1분~1일 구간, 180일처럼 긴 구간은 Spark가 맡습니다. 화면이 읽는 값은 Elastic, 재학습이 읽는 값은 HDFS에 둡니다. 세션과 피드백은 Django의 PostgreSQL에 저장합니다.</span></p>
+    <p class="note"><b>데이터 양</b><span>시청자 수와 동접은 5분 폴링이라 양이 적어, 대량 유입은 Twitch 채팅이 맡습니다. 채널당 초당 메시지 수와 후보 게임 비중은 측정 예정이고, 채널을 늘려 초당 수백 건을 목표로 합니다. 최대 처리량은 리뷰 리플레이로 초당 1천~1만 건 구간을 시험합니다.</span></p>
+    <p class="note"><b>트렌드 계산</b><span>초기에는 최근 1시간 평균 대비, 이력이 2주 쌓이면 평소 같은 시간대 대비 증가율을 씁니다. 플랫폼마다 수집 범위가 달라 시청자 수를 그냥 더하지 않고, 플랫폼별로 평소 대비 배율을 따로 구한 뒤 합칩니다. 채널별 반영량에 상한을 두고, 스팀 동접도 함께 오를 때만 "뜨는 게임"으로 봅니다. 방송이 없는 게임은 감점하지 않습니다.</span></p>
+    <p class="note"><b>수집 범위</b><span>공식 API만 씁니다. 남의 방송 채팅을 공식으로 받을 수 있는 곳은 Twitch뿐이라, 치지직·SOOP는 카테고리·시청자 수·라이브 수만 받습니다. YouTube 라이브는 게임 카테고리가 없어 새 게임을 발견할 수 없고 호출 한도가 작아 제외했습니다. 게임 인원 수는 스팀이 주지 않아 IGDB(Twitch 앱 키 사용)에서 받습니다.</span></p>
+    <p class="note"><b>AI와 실시간 값의 경계</b><span>모델의 게임 통계는 학습 때와 같은 리뷰 수 기준으로만 갱신하고, Elastic에서 덮어쓰는 게임 통계 피처는 Spark 학습 피처와 같은 정의로 계산합니다. 시청자·동접·채팅은 학습 기록이 없어 모델 입력에 넣지 않고, 화면 표시와 추천 이유, 검증 후의 작은 순위 보정에만 씁니다. 후보 생성은 규칙입니다. 신작은 플레이 기록이 없어 SVD 유사도가 없으므로 태그 유사도로 점수를 받고, 텍스트 임베딩은 실험으로 비교합니다.</span></p>
+    <p class="note"><b>학습 데이터 층</b><span><code>/raw</code> 원본 → <code>/clean</code> 정제·일 단위 집계 (날짜 파티션) → <code>/features</code> 라벨·피처·180일 합산 → 한 PC에서 Python으로 학습합니다. 학습 테이블은 학습 PC 메모리 안에 들어가게 Spark 단계에서 줄입니다. 학습 데이터는 리뷰를 쓴 게임만 담고 서비스는 보유 게임 전체를 받으므로, 입력 분포 차이를 피처 설계에서 맞춥니다.</span></p>
+    <p class="note"><b>그룹 합산</b><span>실제 그룹이 고른 기록은 처음에 없으므로, Kaggle 유저를 2~8명씩 묶은 가상 그룹에서 "모든 멤버가 좋아한 게임"을 정답으로 씁니다. 공식(평균 − λ × 부족분, 부족분 = 기준 τ보다 가장 낮은 멤버 점수가 모자란 만큼)을 기준선으로 두고, λ·τ도 이 가상 그룹에서 고릅니다. 실험으로 공식 상위 20개를 사실 목록(멤버별 순위·보유·가격·태그·트렌드)과 함께 LLM에 주고 10개를 다시 고르게 하며, 같은 가상 그룹에서 그룹 NDCG가 공식보다 높을 때만 채택합니다. LLM이 고른 게임은 목록 안에 있는지 검사하고, 실패하거나 느리면 공식 순서를 씁니다. 채택하면 "추천 순" 탭은 LLM 순서를 따르고 매치 점수는 참고 값으로 그대로 보여 주며, "낮은 가격 순"·"바로 가능" 탭은 규칙으로 정렬합니다. 보유·비용은 데이터로 배울 값이 아니라 사용자 선호라 규칙으로 더하고, 화면의 정렬("바로 가능", "낮은 가격 순")로 사용자가 바꿀 수 있게 합니다. 파티 결과의 "이 게임으로 할게요" 버튼으로 남긴 최종 선택이 <code>user-events</code>로 쌓이면, 이 실제 선택 기록을 λ·τ 조정과 LLM 최종 선택 평가의 정답으로 씁니다.</span></p>
+    <p class="note"><b>스팀 없는 플레이어</b><span>모델은 스팀 플레이 기록을 입력으로 받으므로, 직접 입력한 플레이어는 선택한 장르와 게임 태그가 얼마나 맞는지로 규칙 점수를 냅니다. 이 점수도 다른 멤버의 모델 점수처럼 유저 안 순위로 바꿔 같은 척도로 합산합니다. 화면에는 "직접 입력한 플레이어는 취향 정확도가 낮아요"라고 표시하고, 콘솔 플랫폼과 스팀 외 보유 게임은 ② 조건 필터와 보유 점수에 씁니다.</span></p>
+    <p class="note"><b>개인 추천</b><span>같은 모델에서 그룹 합산만 건너뜁니다. 점수는 "상위 3%"처럼 유저 안 순위(조건 필터 전 내 전체 후보 중 등수)로 보여 주고, 보유 게임은 빼서 "덜 해본 보유 게임"으로 따로 보여 줍니다. 좋아요는 태그 프로필에 더하고, 제외는 후보에서 빼서 바로 반영합니다. 지금은 멀티 게임 안에서 추천하고, 싱글 게임은 데이터를 넓힌 뒤 추가합니다.</span></p>
+    <p class="note"><b>찜 · 알림 · 비교</b><span>사용자는 로그인 없이 브라우저 세션(쿠키)으로 구분하고, 원하면 Steam 로그인(OpenID)으로 프로필을 바로 불러오며 찜을 계정에 남깁니다. Steam 로그인은 비밀번호를 받지 않는 공식 방식입니다. 찜은 PostgreSQL에 저장하고 <code>user-events</code>로도 보냅니다. 알림은 Flink가 감지해 Elastic에 둔 할인 시작·급상승 중 찜한 게임에 해당하는 것을 화면 안에서 보여 줍니다 (푸시·메일은 쓰지 않음). 비교 페이지는 담은 게임 2~3개의 멤버별 적합도, 가격, 보유 인원, 실시간 값을 나란히 보여 주며, 새 계산 없이 추천 API와 Elastic 값을 씁니다.</span></p>
+    <p class="note"><b>기술별 역할</b><span>Flink는 1분~1일 구간, 180일처럼 긴 구간은 Spark가 맡습니다. 화면이 읽는 값은 Elastic, 재학습이 읽는 값은 HDFS에 둡니다. 세션·피드백·찜은 Django의 PostgreSQL에 저장합니다.</span></p>
   </div>
+
+  <section class="schedule" aria-label="팀 분업">
+    <h2>팀 분업 (2명)</h2>
+    <div class="tw"><table>
+      <thead><tr><th>구분</th><th>A · 추천 서비스 (ML · 백엔드 · 프론트)</th><th>B · 데이터 엔지니어링</th></tr></thead>
+      <tbody>
+        <tr><td>배치</td><td>Spark 피처·라벨 (<code>/clean</code> → <code>/features</code>), HGB·SVD 학습과 평가, 임베딩 실험</td><td>HDFS 환경, 원본 적재 (<code>/raw</code>), Spark 정제·일 단위 집계 (<code>/clean</code>)</td></tr>
+        <tr><td>Airflow</td><td>재학습 DAG (<code>dags/ml/</code>): 피처 생성 → 학습 → 검증 → 배포</td><td>Airflow 환경, 데이터 DAG (<code>dags/data/</code>): 원본 보관, 정제·일 단위 집계, 일일 보정</td></tr>
+        <tr><td>실시간</td><td><code>user-events</code> 발행</td><td>수집기 (Twitch·치지직·SOOP·스팀·IGDB), Kafka, Flink 집계·급상승 감지, ES 적재, Kibana, 트렌드 보정 검증</td></tr>
+        <tr><td>서비스</td><td>Django 추천 API (①~⑤), 파티 합산 (공식 + LLM 최종 선택 실험), 기여 분해, LLM, 찜·알림 API, 세션·Steam 로그인</td><td>트렌드 API</td></tr>
+        <tr><td>화면</td><td>Vue 전체 (파티 추천, 내 추천, 게임 찾기, 홈, 트렌드, 비교, 찜·알림)</td><td>화면에 필요한 트렌드 API와 ES 데이터 제공, 필요한 화면 수정은 A에게 알리고 직접 고침</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <div class="notes">
+    <p class="note"><b>둘이 맞춰야 할 계약</b><span>① Kafka 메시지 형식 (<code>stream-viewers</code> 공통 형식, <code>user-events</code>) ② ES 인덱스 매핑과 Elastic에서 덮어쓰는 게임 통계 피처의 정의 ③ HDFS 경로와 <code>/clean</code> 스키마 (날짜 파티션, 하루 기준 시간대) ④ 트렌드 API 응답 형식 (B가 만들고 A의 화면이 씀) ⑤ 매핑 표 (플랫폼 카테고리 ↔ 스팀 게임 ↔ 별칭, A와 B가 같이 채움)</span></p>
+    <p class="note"><b>작업 규칙</b><span>A는 <code>/raw</code>를 읽기 전용으로 보고 실험하며, 쓸모가 확인된 컬럼은 B가 <code>/clean</code>에 추가합니다. 상대 담당 부분을 고칠 때는 먼저 상대에게 알립니다. 수집기는 가장 먼저 돌려 트렌드에 필요한 2주 이력을 쌓습니다. 중간 점검에서 A가 밀리면 B가 홈·트렌드 화면을 맡고, A의 학습이 기준선을 못 넘으면 B가 트렌드 보정 검증을 미루고 돕습니다. B가 밀리면 일일 보정 DAG를 A가 넘겨받습니다.</span></p>  </div>
 </div>
 
 </body></html>
